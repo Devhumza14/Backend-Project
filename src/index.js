@@ -4,6 +4,7 @@ import dns from "node:dns";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 import connectDB from "./db/index.js";
+// import mongoose from "mongoose";
 dotenv.config({
     path:"./.env"
 })
