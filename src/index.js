@@ -11,6 +11,20 @@ dotenv.config({
 
 
 connectDB()
+.then(()=>{
+    app.on("error",(error)=>{
+        console.log("express app error ", error)
+        throw error
+    })
+
+    app.listen(process.env.PORT || 8000,()=>{
+        console.log("App is listening at ", process.env.PORT || 8000)
+
+    })
+})
+.catch((error)=>{
+    console.log("Mongo DB connection error is ", error)
+})
 
 
 // console.log("PORT:", process.env.PORT);
