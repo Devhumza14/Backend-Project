@@ -17,7 +17,7 @@ const uploadOnCloudinary = async (localfilepath)=>{
 
         // file has been uploaded successfully  
     })
-    console.log("file has been uploaded", response)
+    console.log("file has been uploaded", response.url)
     return response
     } catch (error) {
         fs.unlinkSync(localfilepath)  // removes the temp file on server if in case the upload on cloudinary failed
@@ -26,7 +26,6 @@ const uploadOnCloudinary = async (localfilepath)=>{
     
 }
 
-uploadOnCloudinary()
 
 export {uploadOnCloudinary}
 
