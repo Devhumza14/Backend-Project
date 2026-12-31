@@ -36,19 +36,25 @@ const registerUser = asyncHandler( async (req,res)=>{
         throw new ApiError(409,"User already existed with email or username")
     }
 
-    const avatarLocalPath = req.files?.avatar[0]?.path;
-    const coverImageLocalPath = req.files?.coverImage[0]?.path;
+    const avatarLocalPath = req.files?.avatar?.[0]?.path;
+    const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
 
     if (!avatarLocalPath) {
         throw new ApiError(400, "Avatar file is required")
         
     }
 
-    if(!coverImageLocalPath){
-        throw new ApiError(400, "Cover image file is required")
+    // if(!coverImageLocalPath){
+    //     throw new ApiError(400, "Cover image file is required")
 
-    }
+    // }
 
+    return res.status(200).json({
+    message: "All validations passed!",
+    avatarLocalPath,
+    files: req.files,
+    coverImageLocalPath
+});
 
 
 })
