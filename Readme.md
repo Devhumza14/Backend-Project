@@ -158,3 +158,47 @@ standaloneGreet(); // No object to the left of the dot!
 * **Strict Mode (`"use strict"`):** `this` becomes `undefined`, throwing a `TypeError`.
 
 *(Note: Arrow functions `() => {}` are the one major exception—they ignore who calls them and instead inherit `this` from the surrounding scope where they were written.)*
+
+
+# How `this` Works with the `new` Keyword
+
+When you use the **`new` keyword**, there is no existing object to the left of a dot—instead, JavaScript **creates a brand-new empty object in memory** and forces `this` to point to that new object.
+
+### What Happens Step by Step
+When you call `new User("Humza")`, JavaScript runs four steps behind the scenes:
+
+1. **Creates an empty object:** `{}` is allocated in memory.
+2. **Links the prototype:** The new object is connected to `User.prototype`.
+3. **Binds `this`:** JavaScript sets `this = {}` (the brand-new object) and runs the function body, attaching properties like `this.name = "Humza"` onto it.
+4. **Returns `this`:** Unless the function explicitly returns another object, it automatically returns the newly populated object.
+
+---
+
+### Code Example
+
+```javascript
+function User(name) {
+  // Behind the scenes with `new`: this = {}
+  this.name = name;
+  this.printName = function () {
+    console.log(`hello my name is ${this.name}`);
+  };
+  // Behind the scenes: return this
+}
+
+const user1 = new User("Humza");
+user1.printName(); // Output: hello my name is Humza
+```
+
+---
+
+### How the Return Hand-Off Works (`user1`)
+1. **Inside `User`:** `this` holds the new object (`{ name: "Humza", printName: [Function] }`).
+2. **Automatic `return this`:** Even without a `return` statement, `new` implicitly executes `return this` on the final line.
+3. **Stored in `user1`:** The `=` operator assigns that returned object reference to `user1`. From that point on, `user1` *is* the object that `this` pointed to during creation.
+
+---
+
+### Why `new` Is Mandatory Here
+* **With `new`:** `this` points to the fresh `user1` object, so `this.name = "Humza"` saves the data inside `user1` and returns it.
+* **Without `new` (`const user1 = User("Humza")`):** It behaves like a regular standalone call. `this` points to the global object (`window`/`global`) or `undefined`, and `user1` ends up `undefined`.
