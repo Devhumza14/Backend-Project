@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: "{{server}}/users/register"
+url: "{{server}}users/register"
 method: POST
 body:
   type: formdata
