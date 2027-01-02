@@ -1,14 +1,13 @@
 // require("dotenv").config({path: "./env"})
-import dotenv from "dotenv"
+// import dotenv from "dotenv"  // i am using it with the server running script
 import dns from "node:dns";
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 import { app } from "./app.js";
-
 import connectDB from "./db/index.js";
 // import mongoose from "mongoose";
-dotenv.config({
-    path:"./.env"
-})
+// dotenv.config({
+//    quiet: true
+// })
 
 
 connectDB()

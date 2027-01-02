@@ -17,7 +17,7 @@ const registerUser = asyncHandler( async (req,res)=>{
         // return response
     
     const {fullName, username, email, password} = req.body
-    console.log(`email: ${email}` )
+    // console.log(`email: ${email}` )
     if (
         [fullName, username, email , password].some((field) => !field || field.trim() === "" )
     ) { 
@@ -42,7 +42,7 @@ const registerUser = asyncHandler( async (req,res)=>{
     const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
 
     if (!avatarLocalPath) {
-        throw new ApiError(400, "Avatar file is required")
+        throw new ApiError(400, "avatar file is required")
         
     }
 

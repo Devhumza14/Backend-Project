@@ -1,0 +1,4 @@
+name: vidbuzz
+values:
+  - key: server
+    value: ''

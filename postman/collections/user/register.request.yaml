@@ -1,0 +1,39 @@
+$kind: http-request
+description: ""
+url: "{{server}}/users/register"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: fullName
+      value: Humza Naqvi
+      description: ""
+      disabled: false
+    - type: text
+      key: username
+      value: humza14
+      description: ""
+      disabled: false
+    - type: text
+      key: email
+      value: smhumzanaqvi@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: "123456"
+      description: ""
+      disabled: false
+    - type: file
+      key: coverImage
+      src: []
+      description: ""
+      disabled: true
+    - type: file
+      key: avatar
+      src:
+        - /home/humza/Downloads/Desktop - 1.png
+      description: ""
+      disabled: false
+order: 1000
